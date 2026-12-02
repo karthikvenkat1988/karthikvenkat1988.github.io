@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karthik Venkat | Product Manager</title>
+<meta name="description" content="Karthik Venkat: product manager with 13 years in B2B identity, fraud and breach-protection products. Experience, projects and contact.">
+<meta property="og:title" content="Karthik Venkat | Product Manager">
+<meta property="og:description" content="13 years leading B2B identity, fraud and breach-protection products at TransUnion.">
+<meta property="og:image" content="https://api.ayuda.co.in/storage/v1/object/public/portfolio-assets/a69842da-e13c-4d03-9600-6f62f9ce6f4e/profile-photo-1796191475725.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8ff; --surface: #ffffff; --text: #1f1d2b; --muted: #5f5b73;
+    --accent: #7c5cff; --accent-soft: #efe9ff; --border: #e7e2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12101a; --surface: #1c1928; --text: #f1eefc; --muted: #a9a3c2;
+      --accent: #a68bff; --accent-soft: #2a2442; --border: #2e2a40;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Poppins, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  a { color: var(--accent); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  nav .logo { font-weight: 700; color: var(--accent); font-size: 1.1rem; }
+  nav ul { display: flex; gap: 24px; list-style: none; }
+  nav ul a { color: var(--text); font-size: .95rem; }
+  nav ul a:hover { color: var(--accent); }
+
+  .hero { background: radial-gradient(circle at 80% 20%, var(--accent-soft), transparent 60%); padding: 72px 0; }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 500; padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; margin-bottom: 18px; }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--muted); margin-bottom: 22px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: .92rem; margin-bottom: 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { padding: 11px 22px; border-radius: 10px; font-weight: 500; font-size: .95rem; border: 1px solid var(--accent); color: var(--accent); transition: .2s; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .photo { position: relative; justify-self: center; }
+  .photo img { width: min(320px, 70vw); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid var(--surface); box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .stat { position: absolute; bottom: 10px; left: -10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .stat b { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.1; }
+  .stat small { color: var(--muted); }
+
+  section { padding: 72px 0; }
+  h2 { font-size: 1.9rem; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 36px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+
+  .timeline { position: relative; display: grid; gap: 22px; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .job { position: relative; }
+  .job::before { content: ""; position: absolute; left: -27px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+  .job h3 { font-size: 1.15rem; }
+  .job .co { color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+  .job p { color: var(--muted); }
+  .job ul { margin: 12px 0 0 18px; color: var(--muted); font-size: .95rem; }
+  .job li { margin-bottom: 6px; }
+  .job li::marker { color: var(--accent); }
+  .project-title { font-weight: 600; color: var(--text); margin-top: 14px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .repo { display: flex; flex-direction: column; gap: 8px; transition: .2s; }
+  .repo:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .repo h3 { font-size: 1.05rem; color: var(--text); }
+  .repo p { color: var(--muted); font-size: .92rem; flex: 1; }
+  .repo .lang { font-size: .8rem; color: var(--accent); }
+
+  .skills h3 { font-size: 1rem; margin: 22px 0 12px; }
+  .skills h3:first-child { margin-top: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: var(--accent-soft); color: var(--accent); padding: 6px 14px; border-radius: 999px; font-size: .88rem; font-weight: 500; }
+
+  #contact { text-align: center; }
+  #contact .btns { justify-content: center; }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 28px 0; border-top: 1px solid var(--border); }
+
+  @media (max-width: 760px) {
+    nav ul { gap: 14px; }
+    nav ul li.hide-sm { display: none; }
+    .hero { padding: 40px 0; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .photo { order: -1; }
+    section { padding: 52px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Karthik Venkat</a>
+    <ul>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="about">
+  <div class="wrap">
+    <div>
+      <span class="badge">Available for new opportunities</span>
+      <h1>Hi, I'm <span>Karthik Venkat</span></h1>
+      <p class="lead">Product management professional with 13 years of experience leading B2B identity, fraud and breach-protection products at TransUnion for 100k+ subscribers and enterprise clients. I've grown from business analysis and product ownership to end-to-end product management, from discovery to launch, and I use modern AI tools to speed up research, prototyping and execution.</p>
+      <div class="meta">
+        <span>📍 Mumbai, India</span>
+        <a href="mailto:karthikvenkat1988@gmail.com">✉️ karthikvenkat1988@gmail.com</a>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://api.ayuda.co.in/storage/v1/object/public/portfolio-assets/a69842da-e13c-4d03-9600-6f62f9ce6f4e/portfolio-cv-1796191308169.pdf" target="_blank" rel="noopener">Download Resume</a>
+        <!-- TODO: replace with full LinkedIn profile URL -->
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/karthikvenkat1988" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="https://api.ayuda.co.in/storage/v1/object/public/portfolio-assets/a69842da-e13c-4d03-9600-6f62f9ce6f4e/profile-photo-1796191475725.jpg" alt="Karthik Venkat">
+      <div class="stat"><b>13+</b><small>Years exp.</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Professional Experience</h2>
+    <p class="sub">From business analysis to end-to-end product management.</p>
+    <div class="timeline">
+
+      <div class="job card">
+        <h3>Product Consultant</h3>
+        <div class="co">TransUnion</div>
+        <p>Led B2B identity, fraud and breach-protection products for 100k+ subscribers and enterprise clients.</p>
+        <div class="project-title">Third Party Breach Portal</div>
+        <ul>
+          <li>Led product management for a B2B breach-response portal from discovery to launch, replacing a manual process for handling breaches at third-party vendors and their business clients.</li>
+          <li>Ran discovery: hypothesis validation, personas (vendors, their B2B clients, internal Legal and incident coordinators), pain-point definition, competitive analysis and the PRD.</li>
+          <li>Redesigned vague user roles around pain points, tightened permissions, and split the product into admin and customer-facing portals, trading a longer timeline for quality.</li>
+          <li>Cut low-value features to protect the MVP; secured Legal sign-off on all customer-facing terms with Compliance, Legal and Privacy.</li>
+          <li>Took the portal through UAT to launch; projected to onboard ~15% more client businesses and grow revenue 20–30%.</li>
+        </ul>
+        <div class="project-title">Identity Protection Platform Modernization</div>
+        <ul>
+          <li>Owned all external vendor integrations in an 18-month, company-wide modernization bringing the Sontiq and IdentityForce feature set onto a scalable new architecture.</li>
+          <li>Ran discovery and gap analysis per legacy feature to decide whether to rebuild with added intelligence or carry over.</li>
+          <li>Delivered eight monitoring features for 100k+ subscribers, including dark web, financial transaction and social media monitoring and sex offender registry alerts.</li>
+          <li>Worked with engineering, architects, UX and Compliance; led UAT. Live with 2 enterprise clients; early results show a 10% rise in indirect-business revenue.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <h3>Product Owner</h3>
+        <div class="co">Saksoft Ltd · Client: TransUnion</div>
+        <ul>
+          <li>Led service and UX integration for the Sontiq identity platform, planning iterations and refining requirements; moved directly to TransUnion on the same product.</li>
+          <li>Ensured feature quality and release readiness.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <h3>Product Owner</h3>
+        <div class="co">Accion Labs · Client: Ingram Micro</div>
+        <ul>
+          <li>Product Owner for live checkout on Ingram Micro's B2B marketplace, turning epics into development-ready stories with a Senior PM.</li>
+          <li>Simplified checkout through targeted UX changes; delivered discount enhancements and invoice-calculation changes.</li>
+          <li>Final sign-off on sprint quality, enforcing the Definition of Done on every ticket.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <h3>Senior Business Analyst</h3>
+        <div class="co">Nityo Infotech · Client: Atos</div>
+        <ul><li>Authored BRDs for the product management team, through PM approval into the development cycle.</li></ul>
+      </div>
+
+      <div class="job card">
+        <h3>Business Analyst</h3>
+        <div class="co">Arrk Solutions · Client: C+D Data</div>
+        <ul><li>De facto Product Owner with a UK-based SME: captured requirements, wrote epics and stories, planned sprints and gave UAT sign-off each sprint.</li></ul>
+      </div>
+
+      <div class="job card">
+        <h3>Business Analyst</h3>
+        <div class="co">Exela Technologies</div>
+        <ul>
+          <li>De facto Product Manager for Digital Mail Room, an OCR platform converting business clients' physical mail to digital.</li>
+          <li>Owned the full UX journey from login to offboarding, including forwarding to email clients such as Outlook.</li>
+          <li>Set pricing through competitive analysis; shaped go-to-market by defining personas, researching pain points and sizing the market.</li>
+        </ul>
+      </div>
+
+      <div class="job card">
+        <h3>Senior Business Analyst</h3>
+        <div class="co">Pratiti Technologies</div>
+        <p>Supported product and business analysis functions.</p>
+      </div>
+
+      <div class="job card">
+        <h3>Product Analyst · Software Specialist</h3>
+        <div class="co">eClinicalWorks</div>
+        <p>Analyzed healthcare product workflows; handled software support, troubleshooting and implementation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Builder Projects</h2>
+    <p class="sub">Side projects I've built with AI tools, pulled live from GitHub.</p>
+    <div class="grid" id="repos"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills &amp; Expertise</h2>
+    <p class="sub">What I bring to a product team.</p>
+    <div class="card skills">
+      <h3>Product</h3>
+      <div class="chips"><span class="chip">Product Discovery</span><span class="chip">PRDs</span><span class="chip">BRDs</span><span class="chip">User Stories</span><span class="chip">Acceptance Criteria</span><span class="chip">Roadmapping</span><span class="chip">Market Sizing</span><span class="chip">Competitive Analysis</span><span class="chip">Gap Analysis</span><span class="chip">Hypothesis Validation</span><span class="chip">Persona Definition</span><span class="chip">Customer Interviews</span><span class="chip">Role &amp; Permission Design</span><span class="chip">API Integrations</span><span class="chip">UAT</span><span class="chip">Agile/Scrum</span><span class="chip">SAFe</span></div>
+      <h3>Tools</h3>
+      <div class="chips"><span class="chip">Jira</span><span class="chip">Confluence</span><span class="chip">Figma</span><span class="chip">Miro</span><span class="chip">LucidChart</span><span class="chip">Google Analytics</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Python</span></div>
+      <h3>AI</h3>
+      <div class="chips"><span class="chip">Claude Code</span><span class="chip">ChatGPT</span><span class="chip">Copilot</span><span class="chip">Perplexity</span><span class="chip">Lovable</span><span class="chip">Bolt</span></div>
+      <h3>Leadership</h3>
+      <div class="chips"><span class="chip">Cross-functional Leadership</span><span class="chip">Stakeholder Management</span><span class="chip">Compliance &amp; Regulatory Collaboration</span><span class="chip">Problem Solving</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's Connect</h2>
+    <p class="sub">Interested in working together? Feel free to reach out.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:karthikvenkat1988@gmail.com">Send Email</a>
+      <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/karthikvenkat1988" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Karthik Venkat</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const box = document.getElementById('repos');
+  const card = r => `<a class="card repo" href="${r.html_url}" target="_blank" rel="noopener">
+      <h3>${r.name}</h3><p>${r.description || 'View on GitHub'}</p>
+      ${r.language ? `<span class="lang">● ${r.language}</span>` : ''}</a>`;
+  fetch('https://api.github.com/users/karthikvenkat1988/repos?sort=updated&per_page=30')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(repos => {
+      box.innerHTML = repos
+        .filter(r => !r.fork && !r.name.endsWith('.github.io'))
+        .slice(0, 6).map(card).join('');
+    })
+    .catch(() => {
+      box.innerHTML = '<p class="sub">See all projects on <a href="https://github.com/karthikvenkat1988">GitHub</a>.</p>';
+    });
+</script>
+</body>
+</html>
