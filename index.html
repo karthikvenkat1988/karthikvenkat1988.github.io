@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,18 @@
     --accent: #7c5cff; --accent-soft: #efe9ff; --border: #e7e2f5;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #12101a; --surface: #1c1928; --text: #f1eefc; --muted: #a9a3c2;
       --accent: #a68bff; --accent-soft: #2a2442; --border: #2e2a40;
     }
   }
+  :root[data-theme="dark"] {
+    --bg: #12101a; --surface: #1c1928; --text: #f1eefc; --muted: #a9a3c2;
+    --accent: #a68bff; --accent-soft: #2a2442; --border: #2e2a40;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: Poppins, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  body { font-family: Poppins, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; transition: background-color .4s, color .4s; }
   a { color: var(--accent); text-decoration: none; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
@@ -112,14 +116,75 @@
   .job.card:hover { transform: translateX(6px); border-color: var(--accent); box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 15%, transparent); }
   .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
   .js .reveal.in { opacity: 1; transform: none; }
+
+  /* v2: nav extras */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), #e85dff); transform-origin: 0 50%; transform: scaleX(0); z-index: 20; }
+  nav ul a { position: relative; padding: 4px 0; }
+  nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transition: transform .3s; }
+  nav ul a:hover::after, nav ul a.active::after { transform: scaleX(1); }
+  nav ul a.active { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .icon-btn { background: var(--accent-soft); border: 0; border-radius: 10px; width: 38px; height: 38px; font-size: 1.05rem; cursor: pointer; color: var(--text); transition: transform .3s; }
+  .icon-btn:hover { transform: rotate(20deg) scale(1.08); }
+  .menu-btn { display: none; }
+
+  /* v2: hero */
+  @keyframes shimmer { to { background-position: 200% center; } }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 span { background: linear-gradient(90deg, var(--accent), #e85dff, #5ca8ff, var(--accent)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 5s linear infinite; }
+  .typed { font-size: 1.2rem; font-weight: 600; margin: -6px 0 16px; min-height: 1.6em; }
+  .typed #typed { color: var(--accent); }
+  .caret { color: var(--accent); animation: blink 1s step-end infinite; }
+  .hero .wrap > div:first-child > :nth-child(6) { animation-delay: .5s; }
+
+  /* v2: impact band */
+  #impact { padding: 0 0 20px; margin-top: -20px; }
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .impact { text-align: center; padding: 22px 14px; }
+  .impact b { display: block; font-size: 2rem; line-height: 1.2; background: linear-gradient(90deg, var(--accent), #e85dff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .impact span { color: var(--muted); font-size: .88rem; }
+
+  /* v2: self-drawing timeline */
+  .timeline::after { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), #e85dff); transform-origin: top; transform: scaleY(var(--p, 1)); }
+  .job::before { z-index: 1; transition: transform .5s .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .js .job.reveal::before { transform: scale(0); }
+  .js .job.reveal.in::before { transform: scale(1); }
+  .case-btn { margin-top: 14px; background: none; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 7px 14px; font: inherit; font-size: .88rem; cursor: pointer; transition: .2s; }
+  .case-btn:hover { background: var(--accent); color: #fff; }
+
+  /* v2: case study dialog */
+  dialog { max-width: 680px; width: calc(100% - 32px); max-height: 85vh; margin: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); padding: 30px; }
+  dialog[open] { animation: rise .35s ease; }
+  dialog::backdrop { background: rgba(10, 8, 20, .6); backdrop-filter: blur(4px); }
+  dialog h3 { color: var(--accent); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin: 20px 0 6px; }
+  dialog h2 { font-size: 1.5rem; padding-right: 40px; }
+  dialog p, dialog li { color: var(--muted); }
+  dialog ul { margin-left: 18px; }
+  dialog .close { position: absolute; top: 18px; right: 18px; }
+
+  /* v2: tilt + shine cards */
+  .tilt { position: relative; overflow: hidden; }
+  .tilt::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%); opacity: 0; transition: opacity .3s; pointer-events: none; }
+  .tilt:hover::after { opacity: 1; }
+  .js .tilt.reveal.in { transition: transform .15s, border-color .25s, box-shadow .25s; }
+
+  /* v2: staggered skill chips */
+  @keyframes pop { from { opacity: 0; transform: scale(.6) translateY(8px); } }
+  .js .skills.reveal:not(.in) .chip { opacity: 0; }
+  .skills.in .chip { animation: pop .45s calc(var(--i) * 22ms) backwards; }
+
   @media (prefers-reduced-motion: reduce) {
-    *, *::before { animation: none !important; transition: none !important; }
-    .js .reveal { opacity: 1; transform: none; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .reveal, .js .skills.reveal .chip { opacity: 1; transform: none; }
+    .js .job.reveal::before { transform: none; }
+    .timeline::after { transform: none; }
   }
 
   @media (max-width: 760px) {
-    nav ul { gap: 14px; }
-    nav ul li.hide-sm { display: none; }
+    .menu-btn { display: block; }
+    nav ul { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 8px 20px 16px; transform: translateY(-12px); opacity: 0; visibility: hidden; transition: .25s; }
+    nav.open ul { transform: none; opacity: 1; visibility: visible; }
+    nav ul a { display: block; padding: 12px 0; }
     .hero { padding: 40px 0; }
     .hero .wrap { grid-template-columns: 1fr; }
     .photo { order: -1; }
@@ -129,16 +194,21 @@
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
 <nav>
   <div class="wrap">
     <a href="#" class="logo">Karthik Venkat</a>
-    <ul>
-      <li class="hide-sm"><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li class="hide-sm"><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="icon-btn" id="theme" aria-label="Toggle light or dark theme">🌙</button>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
   </div>
 </nav>
 
@@ -147,6 +217,7 @@
     <div>
       <span class="badge">Available for new opportunities</span>
       <h1>Hi, I'm <span>Karthik Venkat</span></h1>
+      <p class="typed"><span id="typed">Product Manager</span><span class="caret" aria-hidden="true">|</span></p>
       <p class="lead">Product management professional with 13 years of experience leading B2B identity, fraud and breach-protection products at TransUnion for 100k+ subscribers and enterprise clients. I've grown from business analysis and product ownership to end-to-end product management, from discovery to launch, and I use modern AI tools to speed up research, prototyping and execution.</p>
       <div class="meta">
         <span>📍 Mumbai, India</span>
@@ -160,10 +231,20 @@
     </div>
     <div class="photo">
       <img src="profile.jpg" alt="Karthik Venkat">
-      <div class="stat"><b>13+</b><small>Years exp.</small></div>
+      <div class="stat"><b data-to="13" data-suffix="+">13+</b><small>Years exp.</small></div>
     </div>
   </div>
 </header>
+
+<section id="impact" aria-label="Impact at a glance">
+  <div class="wrap impact-grid">
+    <div class="card impact tilt"><b data-to="13" data-suffix="+">13+</b><span>Years in product</span></div>
+    <div class="card impact tilt"><b data-to="100" data-suffix="k+">100k+</b><span>Subscribers served</span></div>
+    <div class="card impact tilt"><b data-to="30" data-prefix="20–" data-suffix="%">20–30%</b><span>Projected revenue growth, Breach Portal</span></div>
+    <div class="card impact tilt"><b data-to="15" data-prefix="~" data-suffix="%">~15%</b><span>More client businesses onboarded (projected)</span></div>
+    <div class="card impact tilt"><b data-to="8">8</b><span>Monitoring features shipped</span></div>
+  </div>
+</section>
 
 <section id="experience">
   <div class="wrap">
@@ -184,6 +265,7 @@
           <li>Cut low-value features to protect the MVP; secured Legal sign-off on all customer-facing terms with Compliance, Legal and Privacy.</li>
           <li>Took the portal through UAT to launch; projected to onboard ~15% more client businesses and grow revenue 20–30%.</li>
         </ul>
+        <button class="case-btn" data-open="case-breach">Read the case study →</button>
         <div class="project-title">Identity Protection Platform Modernization</div>
         <ul>
           <li>Owned all external vendor integrations in an 18-month, company-wide modernization bringing the Sontiq and IdentityForce feature set onto a scalable new architecture.</li>
@@ -310,6 +392,30 @@
   </div>
 </section>
 
+<dialog id="case-breach" aria-labelledby="case-title">
+  <form method="dialog"><button class="icon-btn close" aria-label="Close">✕</button></form>
+  <h2 id="case-title">Case study: Third Party Breach Portal</h2>
+  <p>TransUnion · B2B breach response · Discovery to launch</p>
+  <h3>The problem</h3>
+  <p>When a breach happened at a third-party vendor, handling it for the vendor and its business clients was a manual process.</p>
+  <h3>Discovery</h3>
+  <ul>
+    <li>Validated hypotheses and defined pain points.</li>
+    <li>Built personas for vendors, their B2B clients, and internal Legal and incident coordinators.</li>
+    <li>Ran competitive analysis and wrote the PRD.</li>
+  </ul>
+  <h3>Key decisions</h3>
+  <ul>
+    <li>Redesigned vague user roles around real pain points: added roles and tightened permissions.</li>
+    <li>Split the product into admin and customer-facing portals, trading a longer timeline for quality.</li>
+    <li>Cut low-value features to protect the MVP.</li>
+  </ul>
+  <h3>Stakeholders</h3>
+  <p>Presented to the Compliance, Legal and Privacy team and secured Legal sign-off on all customer-facing terms.</p>
+  <h3>Outcome</h3>
+  <p>Took the portal through UAT to launch. Projected to onboard about 15% more client businesses than the manual process and grow revenue 20–30%.</p>
+</dialog>
+
 <footer>© <span id="yr"></span> Karthik Venkat</footer>
 
 <script>
@@ -323,13 +429,85 @@
     el.classList.add('reveal'); el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el);
   });
   reveal();
-  // count-up for years stat
-  const stat = document.querySelector('.stat b');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let n = 0; const t = setInterval(() => { stat.textContent = ++n + '+'; if (n >= 13) clearInterval(t); }, 70);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // count-up numbers when visible
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', t0 = performance.now();
+    const step = now => {
+      const k = Math.min((now - t0) / 1400, 1), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      el.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  if (!still) document.querySelectorAll('[data-to]').forEach(el => cio.observe(el));
+
+  // typed headline
+  const roles = ['Product Manager', 'B2B Identity & Fraud', 'Discovery-to-launch owner', 'AI-powered builder'];
+  const typed = document.getElementById('typed');
+  if (!still) {
+    let r = 0, i = roles[0].length, del = true;
+    const tick = () => {
+      const w = roles[r]; i += del ? -1 : 1; typed.textContent = w.slice(0, i);
+      let wait = del ? 40 : 80;
+      if (!del && i === w.length) { del = true; wait = 1800; }
+      else if (del && i === 0) { del = false; r = (r + 1) % roles.length; wait = 300; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
   }
+
+  // progress bar + self-drawing timeline
+  const bar = document.querySelector('.progress'), tl = document.querySelector('.timeline');
+  const onScroll = () => {
+    const h = document.documentElement;
+    bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
+    const r = tl.getBoundingClientRect();
+    tl.style.setProperty('--p', Math.min(Math.max((innerHeight * .75 - r.top) / r.height, 0), 1));
+  };
+  if (!still) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  // active nav link
+  const links = [...document.querySelectorAll('#menu a')];
+  const nio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) nio.observe(t); });
+
+  // mobile menu
+  const nav = document.querySelector('nav'), mb = document.getElementById('menu-btn');
+  const setMenu = open => { nav.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); mb.textContent = open ? '✕' : '☰'; };
+  mb.onclick = () => setMenu(!nav.classList.contains('open'));
+  links.forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // theme toggle
+  const tb = document.getElementById('theme'), root = document.documentElement;
+  const isDark = () => (root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const icon = () => { tb.textContent = isDark() ? '☀️' : '🌙'; };
+  tb.onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} icon(); };
+  icon();
+
+  // case study dialog
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => document.getElementById(b.dataset.open).showModal());
+  document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+  // staggered chips
+  document.querySelectorAll('.skills .chip').forEach((c, i) => c.style.setProperty('--i', i));
+
+  // 3D tilt + shine (mouse only)
+  const tilt = el => {
+    if (still || el.dataset.tilt || !matchMedia('(pointer: fine)').matches) return; el.dataset.tilt = 1;
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.style.transform = `perspective(700px) rotateX(${(.5 - y) * 10}deg) rotateY(${(x - .5) * 10}deg) translateY(-4px)`;
+      el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  };
+  document.querySelectorAll('.tilt').forEach(tilt);
   const box = document.getElementById('repos');
-  const card = r => `<a class="card repo" href="${r.html_url}" target="_blank" rel="noopener">
+  const card = r => `<a class="card repo tilt" href="${r.html_url}" target="_blank" rel="noopener">
       <h3>${r.name}</h3><p>${r.description || 'View on GitHub'}</p>
       ${r.language ? `<span class="lang">● ${r.language}</span>` : ''}</a>`;
   fetch('https://api.github.com/users/karthikvenkat1988/repos?sort=updated&per_page=30')
@@ -338,7 +516,7 @@
       box.innerHTML = repos
         .filter(r => !r.fork && !r.name.endsWith('.github.io'))
         .slice(0, 6).map(card).join('');
-      reveal();
+      reveal(); box.querySelectorAll('.tilt').forEach(tilt);
     })
     .catch(() => {
       box.innerHTML = '<p class="sub">See all projects on <a href="https://github.com/karthikvenkat1988">GitHub</a>.</p>';
