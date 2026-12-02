@@ -8,8 +8,32 @@
 <meta name="description" content="Karthik Venkat: product manager with 13 years in B2B identity, fraud and breach-protection products. Experience, projects and contact.">
 <meta property="og:title" content="Karthik Venkat | Product Manager">
 <meta property="og:description" content="13 years leading B2B identity, fraud and breach-protection products at TransUnion.">
-<meta property="og:image" content="https://karthikvenkat1988.github.io/profile.jpg">
+<link rel="canonical" href="https://karthikvenkat1988.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://karthikvenkat1988.github.io/">
+<meta property="og:site_name" content="Karthik Venkat">
+<meta property="og:image" content="https://karthikvenkat1988.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karthik Venkat, Product Manager, B2B Identity and Fraud">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karthik Venkat | Product Manager">
+<meta name="twitter:description" content="13 years leading B2B identity, fraud and breach-protection products at TransUnion.">
+<meta name="twitter:image" content="https://karthikvenkat1988.github.io/og.jpg">
+<meta name="theme-color" content="#7c5cff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237c5cff'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='white'>KV</text></svg>">
+<link rel="preload" as="image" href="profile.jpg" fetchpriority="high">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Karthik Venkat","url":"https://karthikvenkat1988.github.io/","image":"https://karthikvenkat1988.github.io/profile.jpg",
+"jobTitle":"Product Consultant","worksFor":{"@type":"Organization","name":"TransUnion"},
+"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},
+"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Mumbai"},{"@type":"CollegeOrUniversity","name":"INSEAD"}],
+"knowsAbout":["Product Management","Product Discovery","B2B SaaS","Identity Protection","Fraud Prevention","Agile","AI-assisted prototyping"],
+"sameAs":["https://www.linkedin.com/in/karthikvenkat1988/","https://github.com/karthikvenkat1988"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.github.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -51,7 +75,7 @@
   .btn.primary { background: var(--accent); color: #fff; }
   .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 30%, transparent); }
   .photo { position: relative; justify-self: center; }
-  .photo img { width: min(320px, 70vw); aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: 50%; border: 6px solid var(--surface); box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .photo img { width: min(320px, 70vw); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid var(--surface); box-shadow: 0 20px 50px color-mix(in srgb, var(--accent) 25%, transparent); }
   .stat { position: absolute; bottom: 10px; left: -10px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 16px; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
   .stat b { display: block; font-size: 1.5rem; color: var(--accent); line-height: 1.1; }
   .stat small { color: var(--muted); }
@@ -173,6 +197,28 @@
   .js .skills.reveal:not(.in) .chip { opacity: 0; }
   .skills.in .chip { animation: pop .45s calc(var(--i) * 22ms) backwards; }
 
+  /* v3: currently card, earlier roles, back-to-top */
+  .now { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 18px 24px; }
+  .now .tag { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
+  .now .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; animation: pulse-g 2s infinite; }
+  @keyframes pulse-g { 0%, 100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, .6); } 50% { box-shadow: 0 0 0 7px transparent; } }
+  .now span { color: var(--muted); font-size: .93rem; }
+  .now b { color: var(--text); font-weight: 600; }
+  .earlier { position: relative; }
+  .earlier > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .earlier > summary::-webkit-details-marker { display: none; }
+  .earlier > summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); transition: transform .3s; }
+  .earlier[open] > summary::after { transform: rotate(45deg); }
+  .earlier > summary h3 { font-size: 1.15rem; }
+  .earlier > summary p { color: var(--muted); font-size: .9rem; }
+  .earlier-list { display: grid; gap: 22px; margin-top: 22px; }
+  .earlier[open] .earlier-list { animation: rise .4s ease; }
+  .earlier-list .job.card { background: var(--bg); }
+  .earlier-list .job::before { display: none; }
+  .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 15; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 1.2rem; cursor: pointer; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 40%, transparent); opacity: 0; transform: translateY(16px); pointer-events: none; transition: .3s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:hover { transform: translateY(-3px); }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .reveal, .js .skills.reveal .chip { opacity: 1; transform: none; }
@@ -230,7 +276,7 @@
       </div>
     </div>
     <div class="photo">
-      <img src="profile.jpg" alt="Karthik Venkat">
+      <img src="profile.jpg" alt="Karthik Venkat" width="640" height="640" fetchpriority="high" decoding="async">
       <div class="stat"><b data-to="13" data-suffix="+">13+</b><small>Years exp.</small></div>
     </div>
   </div>
@@ -243,6 +289,14 @@
     <div class="card impact tilt"><b data-to="30" data-prefix="20–" data-suffix="%">20–30%</b><span>Projected revenue growth, Breach Portal</span></div>
     <div class="card impact tilt"><b data-to="15" data-prefix="~" data-suffix="%">~15%</b><span>More client businesses onboarded (projected)</span></div>
     <div class="card impact tilt"><b data-to="8">8</b><span>Monitoring features shipped</span></div>
+  </div>
+  <div class="wrap">
+    <div class="card now">
+      <span class="tag">Currently</span>
+      <span>Building <b><a href="https://github.com/karthikvenkat1988/ai-job-search" target="_blank" rel="noopener">ai-job-search</a></b>, an AI job-search framework on Claude Code</span>
+      <span>Learning <b>Applied AI &amp; Agentic AI</b> (upGrad × IIITB)</span>
+      <span>Open to <b>Product Management roles</b></span>
+    </div>
   </div>
 </section>
 
@@ -296,45 +350,51 @@
         </ul>
       </div>
 
-      <div class="job card">
-        <h3>Senior Business Analyst</h3>
-        <div class="co">Nityo Infotech · Client: Atos</div>
-        <div class="when">May 2020 – Nov 2020 · Remote</div>
-        <ul><li>Authored BRDs for the product management team, through PM approval into the development cycle.</li></ul>
-      </div>
+      <details class="job card earlier">
+        <summary>
+          <div><h3>Earlier career · 2014–2020</h3><p>Business Analyst → Senior BA → de facto PO/PM at Nityo, Arrk, Exela, Pratiti and eClinicalWorks</p></div>
+        </summary>
+        <div class="earlier-list">
+        <div class="job card">
+          <h3>Senior Business Analyst</h3>
+          <div class="co">Nityo Infotech · Client: Atos</div>
+          <div class="when">May 2020 – Nov 2020 · Remote</div>
+          <ul><li>Authored BRDs for the product management team, through PM approval into the development cycle.</li></ul>
+        </div>
 
-      <div class="job card">
-        <h3>Business Analyst</h3>
-        <div class="co">Arrk Solutions · Client: C+D Data</div>
-        <div class="when">Jul 2019 – Jan 2020 · Mumbai</div>
-        <ul><li>De facto Product Owner with a UK-based SME: captured requirements, wrote epics and stories, planned sprints and gave UAT sign-off each sprint.</li></ul>
-      </div>
+        <div class="job card">
+          <h3>Business Analyst</h3>
+          <div class="co">Arrk Solutions · Client: C+D Data</div>
+          <div class="when">Jul 2019 – Jan 2020 · Mumbai</div>
+          <ul><li>De facto Product Owner with a UK-based SME: captured requirements, wrote epics and stories, planned sprints and gave UAT sign-off each sprint.</li></ul>
+        </div>
 
-      <div class="job card">
-        <h3>Business Analyst</h3>
-        <div class="co">Exela Technologies</div>
-        <div class="when">Nov 2018 – Jun 2019 · Pune</div>
-        <ul>
-          <li>De facto Product Manager for Digital Mail Room, an OCR platform converting business clients' physical mail to digital.</li>
-          <li>Owned the full UX journey from login to offboarding, including forwarding to email clients such as Outlook.</li>
-          <li>Set pricing through competitive analysis; shaped go-to-market by defining personas, researching pain points and sizing the market.</li>
-        </ul>
-      </div>
+        <div class="job card">
+          <h3>Business Analyst</h3>
+          <div class="co">Exela Technologies</div>
+          <div class="when">Nov 2018 – Jun 2019 · Pune</div>
+          <ul>
+            <li>De facto Product Manager for Digital Mail Room, an OCR platform converting business clients' physical mail to digital.</li>
+            <li>Owned the full UX journey from login to offboarding, including forwarding to email clients such as Outlook.</li>
+            <li>Set pricing through competitive analysis; shaped go-to-market by defining personas, researching pain points and sizing the market.</li>
+          </ul>
+        </div>
 
-      <div class="job card">
-        <h3>Senior Business Analyst</h3>
-        <div class="co">Pratiti Technologies</div>
-        <div class="when">2017 – Oct 2018 · Pune</div>
-        <p>Supported product and business analysis functions.</p>
-      </div>
+        <div class="job card">
+          <h3>Senior Business Analyst</h3>
+          <div class="co">Pratiti Technologies</div>
+          <div class="when">2017 – Oct 2018 · Pune</div>
+          <p>Supported product and business analysis functions.</p>
+        </div>
 
-      <div class="job card">
-        <h3>Product Analyst · Software Specialist</h3>
-        <div class="co">eClinicalWorks</div>
-        <div class="when">Apr 2014 – 2017 · Mumbai</div>
-        <p>Analyzed healthcare product workflows; handled software support, troubleshooting and implementation.</p>
-      </div>
-
+        <div class="job card">
+          <h3>Product Analyst · Software Specialist</h3>
+          <div class="co">eClinicalWorks</div>
+          <div class="when">Apr 2014 – 2017 · Mumbai</div>
+          <p>Analyzed healthcare product workflows; handled software support, troubleshooting and implementation.</p>
+        </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -416,7 +476,8 @@
   <p>Took the portal through UAT to launch. Projected to onboard about 15% more client businesses than the manual process and grow revenue 20–30%.</p>
 </dialog>
 
-<footer>© <span id="yr"></span> Karthik Venkat</footer>
+<button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+<footer>© <span id="yr"></span> Karthik Venkat · Last updated December 2026</footer>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -467,6 +528,11 @@
     tl.style.setProperty('--p', Math.min(Math.max((innerHeight * .75 - r.top) / r.height, 0), 1));
   };
   if (!still) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+  // back to top
+  const toTop = document.getElementById('to-top');
+  addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > 600), { passive: true });
+  toTop.onclick = () => scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
 
   // active nav link
   const links = [...document.querySelectorAll('#menu a')];
