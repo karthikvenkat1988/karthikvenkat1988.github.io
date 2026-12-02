@@ -61,7 +61,12 @@
   .job { position: relative; }
   .job::before { content: ""; position: absolute; left: -27px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
   .job h3 { font-size: 1.15rem; }
-  .job .co { color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+  .job .co { color: var(--accent); font-weight: 500; margin-bottom: 2px; }
+  .job .when { color: var(--muted); font-size: .85rem; margin-bottom: 10px; }
+  .edu { display: grid; gap: 14px; }
+  .edu div { display: flex; justify-content: space-between; gap: 12px; }
+  .edu b { display: block; }
+  .edu span { color: var(--muted); font-size: .92rem; }
   .job p { color: var(--muted); }
   .job ul { margin: 12px 0 0 18px; color: var(--muted); font-size: .95rem; }
   .job li { margin-bottom: 6px; }
@@ -141,6 +146,7 @@
       <div class="job card">
         <h3>Product Consultant</h3>
         <div class="co">TransUnion</div>
+        <div class="when">Apr 2023 – Present · Mumbai</div>
         <p>Led B2B identity, fraud and breach-protection products for 100k+ subscribers and enterprise clients.</p>
         <div class="project-title">Third Party Breach Portal</div>
         <ul>
@@ -162,6 +168,7 @@
       <div class="job card">
         <h3>Product Owner</h3>
         <div class="co">Saksoft Ltd · Client: TransUnion</div>
+        <div class="when">May 2022 – Apr 2023 · Remote</div>
         <ul>
           <li>Led service and UX integration for the Sontiq identity platform, planning iterations and refining requirements; moved directly to TransUnion on the same product.</li>
           <li>Ensured feature quality and release readiness.</li>
@@ -171,6 +178,7 @@
       <div class="job card">
         <h3>Product Owner</h3>
         <div class="co">Accion Labs · Client: Ingram Micro</div>
+        <div class="when">Dec 2020 – May 2022 · Remote</div>
         <ul>
           <li>Product Owner for live checkout on Ingram Micro's B2B marketplace, turning epics into development-ready stories with a Senior PM.</li>
           <li>Simplified checkout through targeted UX changes; delivered discount enhancements and invoice-calculation changes.</li>
@@ -181,18 +189,21 @@
       <div class="job card">
         <h3>Senior Business Analyst</h3>
         <div class="co">Nityo Infotech · Client: Atos</div>
+        <div class="when">May 2020 – Nov 2020 · Remote</div>
         <ul><li>Authored BRDs for the product management team, through PM approval into the development cycle.</li></ul>
       </div>
 
       <div class="job card">
         <h3>Business Analyst</h3>
         <div class="co">Arrk Solutions · Client: C+D Data</div>
+        <div class="when">Jul 2019 – Jan 2020 · Mumbai</div>
         <ul><li>De facto Product Owner with a UK-based SME: captured requirements, wrote epics and stories, planned sprints and gave UAT sign-off each sprint.</li></ul>
       </div>
 
       <div class="job card">
         <h3>Business Analyst</h3>
         <div class="co">Exela Technologies</div>
+        <div class="when">Nov 2018 – Jun 2019 · Pune</div>
         <ul>
           <li>De facto Product Manager for Digital Mail Room, an OCR platform converting business clients' physical mail to digital.</li>
           <li>Owned the full UX journey from login to offboarding, including forwarding to email clients such as Outlook.</li>
@@ -203,12 +214,14 @@
       <div class="job card">
         <h3>Senior Business Analyst</h3>
         <div class="co">Pratiti Technologies</div>
+        <div class="when">2017 – Oct 2018 · Pune</div>
         <p>Supported product and business analysis functions.</p>
       </div>
 
       <div class="job card">
         <h3>Product Analyst · Software Specialist</h3>
         <div class="co">eClinicalWorks</div>
+        <div class="when">Apr 2014 – 2017 · Mumbai</div>
         <p>Analyzed healthcare product workflows; handled software support, troubleshooting and implementation.</p>
       </div>
 
@@ -220,7 +233,21 @@
   <div class="wrap">
     <h2>Builder Projects</h2>
     <p class="sub">Side projects I've built with AI tools, pulled live from GitHub.</p>
+    <div class="card" style="margin-bottom:20px"><b>🏆 Ledgerly</b> · Lovable AI product hackathon, Ayuda Learning (2026)</div>
     <div class="grid" id="repos"></div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education &amp; Certifications</h2>
+    <p class="sub">Formal training behind the practice.</p>
+    <div class="card edu">
+      <div><span><b>Certificate Program in Product Management</b>INSEAD</span><span>2024</span></div>
+      <div><span><b>SAFe Product Owner / Product Manager (POPM)</b>Scaled Agile</span><span>2024</span></div>
+      <div><span><b>Professional Certificate Program in Blockchain</b>IIT Kanpur</span><span>2023</span></div>
+      <div><span><b>B.Sc. Physics</b>University of Mumbai</span><span>2010</span></div>
+    </div>
   </div>
 </section>
 
@@ -237,6 +264,8 @@
       <div class="chips"><span class="chip">Claude Code</span><span class="chip">ChatGPT</span><span class="chip">Copilot</span><span class="chip">Perplexity</span><span class="chip">Lovable</span><span class="chip">Bolt</span></div>
       <h3>Leadership</h3>
       <div class="chips"><span class="chip">Cross-functional Leadership</span><span class="chip">Stakeholder Management</span><span class="chip">Compliance &amp; Regulatory Collaboration</span><span class="chip">Problem Solving</span></div>
+      <h3>Languages</h3>
+      <div class="chips"><span class="chip">Tamil (native)</span><span class="chip">English</span><span class="chip">Hindi</span><span class="chip">Marathi</span></div>
     </div>
   </div>
 </section>
