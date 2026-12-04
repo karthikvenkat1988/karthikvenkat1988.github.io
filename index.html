@@ -536,10 +536,16 @@
 
   // active nav link
   const links = [...document.querySelectorAll('#menu a')];
-  const nio = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) nio.observe(t); });
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = () => {
+    let cur = 0;
+    targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= innerHeight * .5) cur = i; });
+    // the last section is short and never reaches mid-screen, so give it a lower trigger line
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    if (atEnd || targets.at(-1).getBoundingClientRect().top <= innerHeight * .7) cur = targets.length - 1;
+    links.forEach((a, i) => a.classList.toggle('active', i === cur));
+  };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
 
   // mobile menu
   const nav = document.querySelector('nav'), mb = document.getElementById('menu-btn');
