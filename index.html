@@ -229,6 +229,17 @@
   .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
   .to-top:hover { transform: translateY(-3px); }
 
+  .td h3 { font-size: 1.15rem; margin: 6px 0 10px; }
+  .td p { color: var(--muted); }
+  .td ol { margin: 14px 0 0 20px; }
+  .td li { margin-bottom: 6px; }
+  .td li::marker { color: var(--accent); font-weight: 700; }
+  .badge-s { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 500; padding: 5px 12px; border-radius: 999px; }
+  .td .note { font-size: .78rem; margin-top: 14px; }
+  dialog b { color: var(--text); }
+  #case-rapido p { margin-bottom: 6px; }
+  nav .logo { white-space: nowrap; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .js .reveal, .js .skills.reveal .chip { opacity: 1; transform: none; }
@@ -236,7 +247,7 @@
     .timeline::after { transform: none; }
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     .earlier > summary { flex-direction: column; align-items: flex-start; }
     .nav-right { gap: 8px; }
     nav .logo { font-size: .95rem; white-space: nowrap; }
@@ -262,6 +273,7 @@
       <ul id="menu">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#teardown">Teardown</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -418,6 +430,25 @@
   </div>
 </section>
 
+<section id="teardown">
+  <div class="wrap">
+    <h2>Product Teardown</h2>
+    <p class="sub">How I break down a product I didn't build.</p>
+    <div class="card td">
+      <span class="badge-s">Rapido · Ride search to booking intent · September 2026</span>
+      <h3>A working mother in Mumbai, stranded at 10 PM on a rainy night, needs a safe ride home. Where does the booking flow get in her way?</h3>
+      <p>New-user walkthrough, screen-by-screen intent analysis, metric tree, friction log, keep / change / add verdicts and three experiments.</p>
+      <ol>
+        <li>“Select on map” on an added stop jumps to the final destination</li>
+        <li>Payment limits appear at the last booking step</li>
+        <li>Pickup confirmation feels duplicated</li>
+      </ol>
+      <button class="case-btn" data-open="case-rapido">Read the teardown →</button>
+      <p class="note">Independent analysis. Not affiliated with or endorsed by Rapido.</p>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
     <h2>Builder Projects</h2>
@@ -496,6 +527,34 @@
 </dialog>
 
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+<dialog id="case-rapido" aria-labelledby="td-title">
+  <form method="dialog"><button class="icon-btn close" aria-label="Close">✕</button></form>
+  <h2 id="td-title">Product teardown: Rapido</h2>
+  <p>Ride search to booking intent · September 2, 2026</p>
+  <h3>Goal</h3>
+  <p>Find the friction in the booking journey that could make riders abandon it.</p>
+  <h3>North star and key metrics</h3>
+  <p>North star: successful trip completion. Level 1: captain match success, destination-to-booking-intent conversion and rider cancellation rate. Guardrails include safety, payment failures, ETA accuracy and location accuracy.</p>
+  <h3>Problem 1 · Add stops: “Select on map” jumps to the final destination</h3>
+  <p><small>Severity 4 · Impact high · Effort medium</small></p>
+  <p>While editing an added stop, the map opens on the final destination, so it is unclear which location is being changed.</p>
+  <p><b>Change:</b> Open the map on the field the rider came from, and make the header, pin and button show which stop is being edited.</p>
+  <p><b>Experiment:</b> 10% target on location accuracy for intermediate stops, with 4,000–5,000 multi-stop users over about a month.</p>
+  <p><b>I would be wrong if</b> data shows riders already set intermediate stops correctly, rarely retry, and complete more multi-stop bookings with the current default.</p>
+  <h3>Problem 2 · Payment limits appear at the last booking step</h3>
+  <p><small>Severity 4, potentially 5 · Impact high · Effort medium to high</small></p>
+  <p>Only cash was discoverable for the selected ride. A rider who cannot pay cash finds out just before booking.</p>
+  <p><b>Change:</b> Show a “Cash only” label on the affected ride options, before the rider chooses.</p>
+  <p><b>Experiment:</b> at least +3% destination-to-booking-intent conversion in cash-only sessions and −2% rider cancellation, over 10,000–15,000 sessions in 1–2 weeks.</p>
+  <p><b>I would be wrong if</b> cash-only bookings affect very few riders, complete more often, and do not increase exits, ride switching or abandonment.</p>
+  <h3>Problem 3 · Pickup confirmation feels duplicated</h3>
+  <p><small>Severity 3, maybe 4 · Impact medium · Effort low</small></p>
+  <p>Pickup is shown at the start of the journey and reviewed again before confirming.</p>
+  <p><b>Change:</b> Ask only for the destination first and take pickup from approximate GPS. Fallback: explain that the second check improves accuracy.</p>
+  <p><b>Experiment:</b> at least +2% destination-to-booking-intent conversion without losing location accuracy, with 3,000–4,000 users over about 2 weeks.</p>
+  <p><b>I would be wrong if</b> riders already understand the two steps and they reduce pickup corrections, captain calls, cancellations and delays.</p>
+</dialog>
+
 <footer>© <span id="yr"></span> Karthik Venkat · Last updated December 2026</footer>
 
 <script>
