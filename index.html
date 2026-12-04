@@ -178,9 +178,9 @@
 
   /* v2: self-drawing timeline */
   .timeline::after { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--accent), var(--accent2)); transform-origin: top; transform: scaleY(var(--p, 1)); }
-  .job::before { z-index: 1; transition: transform .5s .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .job::before { z-index: 1; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
   .js .job.reveal::before { transform: scale(0); }
-  .js .job.reveal.in::before { transform: scale(1); }
+  .js .job.reveal.lit::before { transform: scale(1); }
   .case-btn { margin-top: 14px; background: none; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 7px 14px; font: inherit; font-size: .88rem; cursor: pointer; transition: .2s; }
   .case-btn:hover { background: var(--accent); color: var(--on-accent); }
 
@@ -540,10 +540,16 @@
   const onScroll = () => {
     const h = document.documentElement;
     bar.style.transform = `scaleX(${h.scrollTop / (h.scrollHeight - h.clientHeight || 1)})`;
-    const r = tl.getBoundingClientRect();
-    tl.style.setProperty('--p', Math.min(Math.max((innerHeight * .75 - r.top) / r.height, 0), 1));
+    // the line spans 8px inside the timeline; each dot pops only once the line tip reaches its centre
+    const r = tl.getBoundingClientRect(), len = r.height - 16;
+    const fill = Math.min(Math.max(innerHeight * .75 - r.top - 8, 0), len);
+    tl.style.setProperty('--p', fill / len);
+    tl.querySelectorAll(':scope > .job').forEach(j => j.classList.toggle('lit', fill > 0 && fill + 8 >= j.offsetTop + 38));
   };
-  if (!still) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+  if (!still) {
+    addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+    tl.querySelector('.earlier').addEventListener('toggle', onScroll); onScroll();
+  }
 
   // back to top
   const toTop = document.getElementById('to-top');
